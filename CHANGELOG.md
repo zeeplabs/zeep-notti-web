@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- The default `host` is now `https://app.notti.dev`. `https://app.zeepnotti.app` stays active, so earlier SDK versions keep working. Pass `host` to target another server.
+
 ## 0.3.0 (2026-11-27)
 
 - The SDK now tells Notti the browser's operating system, language and time zone, as the Android and iOS SDKs already do, so they can be used in segment rules (through the API; the dashboard catalog lists only some of them, and its Portuguese option `pt-BR` matches nothing, because no SDK sends a region). They go in the same request that follows the registration (the one with `sdk_name` and `sdk_version`), and are sent again at the next `init` when one of them changed. The daily activity request is unchanged. Exactly three values are collected, and nothing else:

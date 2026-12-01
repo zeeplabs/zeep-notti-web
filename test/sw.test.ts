@@ -22,7 +22,7 @@ import { jsonResponse } from './helpers';
 const ORIGIN = 'https://site.example';
 const ENDPOINT = 'https://push.example.com/send/abcd';
 const EVENTS =
-  'https://app.zeepnotti.app/v1/apps/app_1/notifications/n1/events';
+  'https://app.notti.dev/v1/apps/app_1/notifications/n1/events';
 
 interface Shown {
   title: string;
@@ -61,7 +61,7 @@ async function harness(
     await store.set(CONFIG_KEY, {
       appId: 'app_1',
       clientKey: 'ck_test',
-      host: 'https://app.zeepnotti.app',
+      host: 'https://app.notti.dev',
       publicKey: 'k',
     });
     await store.set(DEVICE_KEY, {
@@ -554,14 +554,14 @@ describe('pushsubscriptionchange', () => {
 
     expect(h.pushManager.subscribe).not.toHaveBeenCalled();
     const [post, patch] = writes(h);
-    expect(post?.url).toBe('https://app.zeepnotti.app/v1/apps/app_1/devices');
+    expect(post?.url).toBe('https://app.notti.dev/v1/apps/app_1/devices');
     expect(post?.body).toEqual({
       token: NEW_ENDPOINT,
       platform: 'web',
       keys: { p256dh: 'p256dh-new1', auth: 'auth-new1' },
     });
     expect(patch?.url).toBe(
-      'https://app.zeepnotti.app/v1/apps/app_1/devices/dev_2'
+      'https://app.notti.dev/v1/apps/app_1/devices/dev_2'
     );
     expect(patch?.body).toMatchObject({ token: NEW_ENDPOINT, sdk_name: 'web' });
     expect(await h.store.get<StoredDevice>(DEVICE_KEY)).toMatchObject({
@@ -575,7 +575,7 @@ describe('pushsubscriptionchange', () => {
     await h.store.set(CONFIG_KEY, {
       appId: 'app_1',
       clientKey: 'ck_test',
-      host: 'https://app.zeepnotti.app',
+      host: 'https://app.notti.dev',
       publicKey: 'BAE',
     });
     await dispatch(h, 'pushsubscriptionchange', {}).settled();

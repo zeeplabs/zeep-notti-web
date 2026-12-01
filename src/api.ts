@@ -1,5 +1,5 @@
 /** Default Notti host; override with `host` for a self-hosted instance. */
-export const DEFAULT_HOST = 'https://app.zeepnotti.app';
+export const DEFAULT_HOST = 'https://app.notti.dev';
 
 export const REQUEST_TIMEOUT_MS = 10_000;
 

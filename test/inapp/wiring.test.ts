@@ -106,7 +106,7 @@ describe('init starts In-App (WIAM-04)', () => {
     await new Promise((resolve) => setTimeout(resolve, 0));
 
     expect(fake.requests.map((r) => r.url)).toEqual([
-      'https://app.zeepnotti.app/v1/apps/app_123/web-push/config',
+      'https://app.notti.dev/v1/apps/app_123/web-push/config',
     ]);
   });
 });
