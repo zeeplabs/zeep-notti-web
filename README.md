@@ -27,7 +27,7 @@ npm install notti-web-sdk
    const { supported, reason } = await Notti.init({
      appId: 'YOUR_APP_ID',
      clientKey: 'YOUR_CLIENT_KEY', // the Client key, never a REST key
-     host: 'https://notti.example.com', // optional; defaults to https://app.zeepnotti.app
+     host: 'https://notti.example.com', // optional; defaults to https://app.notti.dev
    });
    ```
 

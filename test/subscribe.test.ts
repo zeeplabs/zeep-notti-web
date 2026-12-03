@@ -78,7 +78,7 @@ describe('requestPermission', () => {
     const [post, patch] = writes(requests);
     expect(post).toMatchObject({
       method: 'POST',
-      url: 'https://app.zeepnotti.app/v1/apps/app_1/devices',
+      url: 'https://app.notti.dev/v1/apps/app_1/devices',
       headers: { Authorization: 'Bearer ck_test' },
       body: {
         token: ENDPOINT,
@@ -88,7 +88,7 @@ describe('requestPermission', () => {
     });
     expect(patch).toMatchObject({
       method: 'PATCH',
-      url: 'https://app.zeepnotti.app/v1/apps/app_1/devices/dev_1',
+      url: 'https://app.notti.dev/v1/apps/app_1/devices/dev_1',
       body: {
         token: ENDPOINT,
         sdk_name: 'web',
@@ -110,7 +110,7 @@ describe('requestPermission', () => {
     expect(await store.get(CONFIG_KEY)).toEqual({
       appId: 'app_1',
       clientKey: 'ck_test',
-      host: 'https://app.zeepnotti.app',
+      host: 'https://app.notti.dev',
       publicKey: PUBLIC_KEY,
     });
   });
@@ -379,7 +379,7 @@ describe('a registration that failed is repeated at the next init', () => {
     expect(repeated).toHaveLength(1);
     expect(repeated[0]).toMatchObject({
       method: 'PATCH',
-      url: 'https://app.zeepnotti.app/v1/apps/app_1/devices/dev_1',
+      url: 'https://app.notti.dev/v1/apps/app_1/devices/dev_1',
       body: { sdk_name: 'web', permission_status: 'granted' },
     });
     expect(await first.store.get(DEVICE_KEY)).toMatchObject({

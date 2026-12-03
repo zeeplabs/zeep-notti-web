@@ -21,7 +21,7 @@ import {
 
 const opts = { appId: 'app_1', clientKey: 'ck_test' };
 const ENDPOINT = 'https://push.example.com/send/abcd';
-const DEVICES = 'https://app.zeepnotti.app/v1/apps/app_1/devices';
+const DEVICES = 'https://app.notti.dev/v1/apps/app_1/devices';
 
 function server(overrides: Partial<Record<string, () => Response>> = {}) {
   return (req: RecordedRequest): Response => {

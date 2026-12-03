@@ -9,7 +9,7 @@ export interface InitOptions {
   appId: string;
   /** The App's Client key. Never a REST key. */
   clientKey: string;
-  /** Notti host. Defaults to https://app.zeepnotti.app; set it for self-hosted. */
+  /** Notti host. Defaults to https://app.notti.dev; set it for self-hosted. */
   host?: string;
   /** Path the service worker file is served from. Defaults to /notti-sw.js. */
   serviceWorkerPath?: string;

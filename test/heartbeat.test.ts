@@ -99,7 +99,7 @@ describe('last seen heartbeat', () => {
     await vi.waitFor(() => expect(writes(later.requests)).toHaveLength(1));
     expect(writes(later.requests)[0]).toMatchObject({
       method: 'PATCH',
-      url: 'https://app.zeepnotti.app/v1/apps/app_1/devices/dev_1',
+      url: 'https://app.notti.dev/v1/apps/app_1/devices/dev_1',
       headers: { Authorization: 'Bearer ck_test' },
       body: { token: ENDPOINT, permission_status: 'granted' },
     });

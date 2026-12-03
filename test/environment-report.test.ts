@@ -338,7 +338,7 @@ describe('device_os, language and timezone_id', () => {
     );
     await ensureRegistered(
       {
-        config: { ...opts, host: 'https://app.zeepnotti.app' },
+        config: { ...opts, host: 'https://app.notti.dev' },
         publicKey: PUBLIC_KEY,
         serviceWorkerPath: '/notti-sw.js',
       },
