@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.4.0 (2026-12-03)
 
 - The default `host` is now `https://app.notti.dev`. `https://app.zeepnotti.app` stays active, so earlier SDK versions keep working. Pass `host` to target another server.
 
